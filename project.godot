@@ -1,0 +1,36 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Dunamic Life"
+run/main_scene="res://scenes/Habitat.tscn"
+config/features=PackedStringArray("4.8", "C#", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[dotnet]
+
+project/assembly_name="DunamicLife"
+
+[physics]
+
+common/physics_ticks_per_second=480
+common/max_physics_steps_per_frame=20
+3d/physics_engine="Jolt Physics"
+jolt_physics_3d/simulation/velocity_steps=32
+jolt_physics_3d/simulation/position_steps=8
+jolt_physics_3d/simulation/penetration_slop=8e-05
+jolt_physics_3d/simulation/speculative_contact_distance=0.0005
+jolt_physics_3d/simulation/body_pair_contact_cache_distance_threshold=4e-05

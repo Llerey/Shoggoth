@@ -1,0 +1,16 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0-rc.1">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+  <Target Name="CheckPrivateDependency" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('private/scenes/Spider.tscn') Or !Exists('private/scripts/spider/LegDrive.cs')"
+           Text="DunamicLifePrivate access required. Run git submodule update --init --recursive from the project root." />
+  </Target>
+  <Target Name="CompileFirmware" BeforeTargets="CoreCompile"
+          Inputs="firmware/lib.rs;firmware/worm.rs;firmware/scout.rs;firmware/cook2019.dat;$(MSBuildProjectFullPath)"
+          Outputs="$(MSBuildProjectDirectory)/.godot/native/libspider.so">
+    <MakeDir Directories="$(MSBuildProjectDirectory)/.godot/native/" />
+    <Exec Command="&quot;$(HOME)/.cargo/bin/rustc&quot; --edition 2024 --crate-type cdylib -O firmware/lib.rs -o &quot;$(MSBuildProjectDirectory)/.godot/native/libspider.so&quot;" />
+  </Target>
+</Project>
